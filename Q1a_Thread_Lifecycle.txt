@@ -1,0 +1,18 @@
+Q1(a) Life cycle of a thread in Java
+
+           start()                 scheduler picks
+  NEW ---------------> RUNNABLE <------------------> RUNNING
+                          ^  ^  ^                        |
+        lock acquired     |  |  | notify()/notifyAll()   | run() finishes
+   BLOCKED <--------------+  |  | join ends / sleep ends v
+   (waiting for monitor)     |  |                    TERMINATED
+                    WAITING -+  +- TIMED_WAITING
+              (wait(), join())    (sleep(ms), wait(ms), join(ms))
+
+1. New: the thread object is created (new Thread()) but start() has not been called.
+2. Runnable: after start(), the thread is ready and waits for CPU time. In Java, "Running" is part of this state.
+3. Running: the scheduler has picked the thread and its run() method is executing.
+4. Blocked: the thread waits to acquire a monitor lock held by another thread (e.g. entering a synchronized block).
+5. Waiting: the thread waits indefinitely for another thread's action via wait() or join(), until notify()/notifyAll() is called or the joined thread ends.
+6. Timed Waiting: the thread waits for a fixed time via sleep(ms), wait(ms) or join(ms).
+7. Terminated: run() has completed or the thread ended with an uncaught exception. It cannot be restarted.
